@@ -454,3 +454,8 @@ setDefaultPeriodValues();
 resetForm();
 syncPeriodBoxes();
 render();
+
+/* installable app + offline use (needs http/https, not a file opened from disk) */
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch(err => console.warn('Offline support unavailable:', err));
+}
