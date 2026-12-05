@@ -348,6 +348,7 @@ function render() {
   $('tMatched').textContent = money(matched);
   $('tUnmatched').textContent = money(total - matched);
   $('emptyMsg').hidden = rows.length > 0;
+  updateTxToggle(rows.length);
 
   $('txTable').querySelector('tbody').innerHTML = rows.map(t => {
     const s = t.seriesId && state.series.find(x => x.id === t.seriesId);
@@ -378,6 +379,17 @@ function renderBreakdown(tableId, rows, keyFn, sortByAmount, total, labelFn) {
      <td class="bar-cell"><div class="bar" style="width:${(v / max * 100).toFixed(1)}%"></div></td></tr>`
   ).join('') : '<tr><td class="hint">No data</td></tr>';
 }
+
+/* expand / collapse the list (collapsed each time the app loads) */
+function updateTxToggle(count) {
+  const open = !$('txBody').hidden;
+  $('txToggle').textContent = `${open ? '▲ Hide' : '▼ Show'} (${count})`;
+  $('txToggle').setAttribute('aria-expanded', open);
+}
+$('txToggle').onclick = () => {
+  $('txBody').hidden = !$('txBody').hidden;
+  updateTxToggle(filtered().length);
+};
 
 /* table clicks: reconcile tick, edit, delete */
 $('txTable').addEventListener('click', e => {

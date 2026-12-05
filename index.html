@@ -97,21 +97,24 @@
   <section class="card">
     <div class="rowhead">
       <h2>Transactions</h2>
-      <span class="hint">Tick ✓ as you match each line against your card bill.</span>
+      <button type="button" class="secondary small" id="txToggle" aria-expanded="false" aria-controls="txBody">Show</button>
     </div>
-    <div class="tablewrap">
-      <table id="txTable">
-        <thead>
-          <tr>
-            <th title="Matched with statement">✓</th>
-            <th>Date</th><th>Payment mode</th><th>Category</th>
-            <th class="num">Amount</th><th>Notes</th><th></th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+    <div id="txBody" hidden>
+      <p class="hint">Tick ✓ as you match each line against your card bill.</p>
+      <div class="tablewrap">
+        <table id="txTable">
+          <thead>
+            <tr>
+              <th title="Matched with statement">✓</th>
+              <th>Date</th><th>Payment mode</th><th>Category</th>
+              <th class="num">Amount</th><th>Notes</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="emptyMsg" class="hint" hidden>No transactions match the filters.</p>
     </div>
-    <p id="emptyMsg" class="hint" hidden>No transactions match the filters.</p>
   </section>
 
   <!-- Analysis -->
