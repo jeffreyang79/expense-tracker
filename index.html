@@ -140,8 +140,23 @@
     </div>
     <p class="hint">Renaming also updates all existing transactions. A name can be deleted only when no transaction uses it.</p>
     <div class="two">
-      <div><h3>Payment modes</h3><ul class="manage" id="manageModes"></ul></div>
-      <div><h3>Categories</h3><ul class="manage" id="manageCats"></ul></div>
+      <div>
+        <h3>Payment modes</h3>
+        <form class="addrow" id="newModeForm">
+          <input type="text" id="newMode" maxlength="40" placeholder="e.g. Visa 1234" aria-label="New payment mode" required>
+          <button type="submit">Add</button>
+        </form>
+        <ul class="manage" id="manageModes"></ul>
+      </div>
+      <div>
+        <h3>Categories</h3>
+        <form class="addrow" id="newCatForm">
+          <input type="text" id="newCatIcon" class="iconfield" maxlength="8" placeholder="🙂" aria-label="Icon (optional emoji)">
+          <input type="text" id="newCat" maxlength="40" placeholder="New category" aria-label="New category" required>
+          <button type="submit">Add</button>
+        </form>
+        <ul class="manage" id="manageCats"></ul>
+      </div>
     </div>
   </section>
 

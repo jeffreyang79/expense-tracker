@@ -136,6 +136,24 @@ function manageClick(e) {
   if (pending) fx.value = pending;
   render(); toast('List updated');
 }
+/* add from the Manage lists section */
+function addItem(list, name, icon) {
+  if (!name) return false;
+  if (state[list].some(x => x.toLowerCase() === name.toLowerCase())) { alert(`"${name}" already exists.`); return false; }
+  state[list].push(name);
+  if (icon) state.icons[name] = icon;
+  save(); refreshLists(); render(); toast(`Added ${name}`);
+  return true;
+}
+$('newModeForm').onsubmit = e => {
+  e.preventDefault();
+  if (addItem('modes', $('newMode').value.trim())) e.target.reset();
+};
+$('newCatForm').onsubmit = e => {
+  e.preventDefault();
+  if (addItem('categories', $('newCat').value.trim(), $('newCatIcon').value.trim())) e.target.reset();
+};
+
 /* drag to reorder (pointer events: works with mouse and touch) */
 function enableDrag(ul, list) {
   let dragLi = null;
